@@ -4,7 +4,7 @@ KVM-qemu virtualizes the guest’s view of MPS. Guests can’t write MPS and rea
 
 When we power-cycle reset within a VM, MPS is reset to the power-on default which may not match the RC MPS. When the device performs a large DMA read, the RC will split the response according to its MPS which now exceeds the device MPS causing errors.
 
-To resolve this, KMD will save and restore MPS around resets using special methods to bypass the hypervisor. In particular, MPS can also be accessed through the controller’s DBI interface.
+To resolve this, KMD will save and restore MPS around resets using special methods to bypass the hypervisor. In particular, MPS can also be accessed through the PCIe controller’s DBI interface.
 
 On Wormhole we can enable DBI using scratch registers and perform a NOC loopback access.
 
